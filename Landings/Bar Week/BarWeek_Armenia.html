@@ -409,10 +409,10 @@
   <div class="wrap hero-in">
     <h1>Armenia se recorre <em>en una noche.</em></h1>
     <div class="hero-meta">
-      <div><b>Fechas por confirmar</b><span>2026 · Armenia, Quindío</span></div>
+      <div><b>Del 7 al 16<br>de diciembre</b><span>2026 · Armenia, Quindío</span></div>
       <div><b><span id="nBares">8</span> bares</b><span>Armenia, Filandia y alrededores</span></div>
       <div><b>$35.000</b><span>cóctel de autor + tapa</span></div>
-      <div class="hero-cta"><a class="btn btn-oro" href="#mapa-vivo">Arma tu ruta →</a></div>
+      <div class="hero-cta"><a class="btn btn-oro" href="#mapa-vivo">Arma tu ruta →</a><span class="faltan" id="cuenta"></span></div>
     </div>
   </div>
 </section>
@@ -769,6 +769,15 @@ if (!store.get('bw_edad', false)) $('#modalEdad').hidden = false;
 $('#edadSi').onclick = () => { store.set('bw_edad', true); $('#modalEdad').hidden = true; };
 $('#edadNo').onclick = () => { document.querySelector('#modalEdad .edad p').textContent = 'Lo sentimos: BAR WEEK es solo para mayores de 18 años.'; };
 
+/* ---------- Estado del evento ---------- */
+(function(){
+  const el = $('#cuenta'); if (!el) return;
+  const inicio = new Date('2026-12-07T00:00:00-05:00'), fin = new Date('2026-12-17T00:00:00-05:00'), ahora = new Date();
+  if (ahora < inicio) el.innerHTML = 'Faltan <b>' + Math.ceil((inicio - ahora) / 864e5) + '</b> días';
+  else if (ahora < fin) el.innerHTML = '<b>BAR WEEK está en curso</b>';
+  else el.textContent = 'Gracias por recorrer BAR WEEK Armenia';
+})();
+
 /* ---------- Cifras ---------- */
 const localidades = [...new Set(BARES.map(b => b.localidad))];
 $('#nBares').textContent = BARES.length >= 50 ? '+' + Math.floor(BARES.length / 10) * 10 : BARES.length;
@@ -946,7 +955,7 @@ $('#verMaps').onclick = () => {
 };
 $('#compartir').onclick = () => {
   const bs = ruta.map(id => BARES.find(x => x.id === id));
-  const txt = `Mi ruta BAR WEEK Armenia 🍸\n` + bs.map((b,i) => `${i+1}. ${b.nombre} (${b.barrio})`).join('\n') + `\n\nCóctel de autor + tapa a $35.000`;
+  const txt = `Mi ruta BAR WEEK Armenia 🍸\n` + bs.map((b,i) => `${i+1}. ${b.nombre} (${b.barrio})`).join('\n') + `\n\nCóctel de autor + tapa a $35.000 · 7 al 16 de diciembre`;
   window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank', 'noopener');
 };
 
